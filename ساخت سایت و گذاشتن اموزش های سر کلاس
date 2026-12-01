@@ -1,0 +1,291 @@
+<?php
+// موضوعات تمرین شده در هر جلسه
+$sessions = array(
+    "جلسه هفتم" => array(
+        "چندبعدی",
+        "عددی",
+        "انجمنی"
+    ),
+);    
+$topics = array(
+    "چندبعدی" => array(
+        "title" => "آرایه های چند بعدی",
+        "description" => "این نوع ارایه ارایه است که هر عضو ان میتواند خود ارایه باشد حال این ارایه میتواند عددی یا انحمنی باشد",
+        "example" => '<?php
+        $klaskol = array(
+        "klas1" => array("ali","reza","amir"),
+        "klas2" => array("mina","sara","zahra"),
+        "klas3" => array("nima","reza","amir"),
+        echo $klaskol[klas1][2];
+        ?>
+        ',
+        "output" => "amir"
+    ),
+    "عددی" => array(
+        "title" => "آرایه های عددی",
+        "description" => "در اکثر زبان های برنامه نویسی وجود دارد در این ارایه به کل ارایه یک نام میدهیم بدین ترتیب هر یک از خانه های ارای یک اندیس میگیرند و با ان اندیس میتوان به یک خانه خاص ارایه دست یابییم",
+        "example" => '<?php
+        $klaskol = array("nima","ebrahimi","khordad");
+        echo $name[2];',
+        "output" => "khordad"
+    ),
+    "انجمنی" => array(
+        "title" => "آرایه های انجمنی",
+        "description" => "در ان به ازا هر مقدار یک فیلد به نام کلیدمیز در نظر گرفته میشود",
+        "example" => '$ages = array(
+    "nima" => 21,"ali" => 24);
+echo $ages["nima"];',
+        "output" => "21"
+    ),
+);  
+$selected = isset($_GET["topic"]) ? $_GET["topic"] : "";
+if (!isset($topics[$selected])) {
+    $selected = "";
+}
+?>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تمرین های  نیما ابراهیمی</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Tahoma;
+    background: #f1f2f4;
+    color: #333;
+}
+header {
+    background: #172536;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 4px solid #c5a45b;
+}
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+header p {
+    color: #ddd;
+}   
+.menu-btn {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    z-index: 20;
+    background: #c5a45b;
+    color: #172536;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}   
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 260px;
+    height: 100%;
+    background: #172536;
+    padding: 80px 15px 20px;
+    transition: 0.3s;
+    z-index: 15;
+    overflow-y: auto;
+}
+.sidebar.active {
+    right: 0;
+}
+.sidebar h3 {
+    color: #c5a45b;
+    text-align: center;
+    border-bottom: 1px solid #555;
+    padding-bottom: 15px;
+}   
+.session {
+    margin-bottom: 10px;
+}
+.session-btn {
+    width: 100%;
+    background: #263b52;
+    color: white;
+    border: none;
+    padding: 15px;
+    text-align: right;
+    font-family: Tahoma;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.session-btn:hover {
+    background: #c5a45b;
+    color: #172536;
+} 
+.submenu {
+    display: none;
+    padding-right: 12px;
+}
+.submenu.show {
+    display: block;
+}
+.submenu a {
+    display: block;
+    padding: 12px;
+    margin-top: 5px;
+    color: #ddd;
+    text-decoration: none;
+    border-right: 2px solid #c5a45b;
+}
+.submenu a:hover,
+.submenu a.selected {
+    background: #c5a45b;
+    color: #172536;
+}
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 12;
+}
+.overlay.active {
+    display: block;
+}
+.container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    border-right: 5px solid #c5a45b;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+.card h2 {
+    color: #172536;
+    margin-top: 0;
+}
+.card p {
+    line-height: 2.2;
+    color: #555;
+}
+pre {
+    background: #172536;
+    color: #e8d39e;
+    padding: 20px;
+    border-radius: 7px;
+    direction: ltr;
+    text-align: left;
+    overflow-x: auto;
+    line-height: 1.8;
+}
+.output {
+    background: #edf5ed;
+    padding: 15px;
+    border: 1px solid #b9d8b9;
+    color: #27632b;
+    border-radius: 6px;
+    direction: ltr;
+}
+footer {
+    background: #172536;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    border-top: 4px solid #c5a45b;
+}
+footer span {
+    color: #c5a45b;
+}
+</style>
+</head>
+<body>     
+<button class="menu-btn" onclick="toggleMenu()">
+☰ منوی تمرین ها
+</button>
+
+<header>
+    <h1>نیما ابراهیمی</h1>
+    <p>رشته مهندسی کامپیوتر</p>
+</header>
+
+<div class="sidebar" id="sidebar">
+    <h3>فهرست جلسات تمرین شده</h3>
+    <?php foreach($sessions as $session => $items) { ?>
+        <div class="session">
+            <button class="session-btn"
+            onclick="openSession('<?php echo $session; ?>')">
+                <?php echo $session; ?> ▼
+            </button>
+            <div class="submenu"
+            id="<?php echo $session; ?>">
+                <?php foreach($items as $item) { ?>
+                    <a href="?topic=<?php echo urlencode($item); ?>"
+                    class="<?php echo ($selected == $item) ? 'selected' : ''; ?>">
+                        <?php echo $item; ?>
+                    </a>
+                <?php } ?>
+            </div>
+        </div>
+    <?php } ?>
+</div>   
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+   
+<div class="container">
+<?php if($selected == "") { ?>
+    <div class="card">
+        <h2>به سایت تمرین من خوش آمدید</h2>
+        <p>
+        سلام، به صفحه تمرین  نیما ابراهیمی خوش آمدید.     
+        </p>
+        <p>
+        برای مشاهده مطالب، منوی جلسات را باز کرده
+        و جلسه مورد نظر خود را انتخاب کنید.
+        </p>
+    </div>
+<?php } else { ?>
+    <div class="card">
+        <h2>
+        <?php echo $topics[$selected]["title"]; ?>
+        </h2>
+    </div>
+    <div class="card">
+        <h2>توضیحات آموزشی</h2>
+        <p>
+        <?php echo $topics[$selected]["description"]; ?>
+        </p>
+    </div>
+    <div class="card">
+        <h2>نمونه کد</h2>
+        <pre><?php echo htmlspecialchars($topics[$selected]["example"]); ?></pre>
+        <h3>خروجی نمونه:</h3>
+        <div class="output">
+        <?php echo htmlspecialchars($topics[$selected]["output"]); ?>
+        </div>
+    </div>
+<?php } ?>
+</div>
+<footer>
+    <p>دانشحو <span>نیما ابراهیمی</span></p>
+    <p>مهندسی کامپیوتر</p>
+</footer>
+<script>    
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+function openSession(id) {
+
+    document.getElementById(id).classList.toggle("show");
+}
+</script>
+</body>
+</html>
